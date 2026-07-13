@@ -53,6 +53,10 @@ const en = {
     openSourceSub: "Tools I build and maintain in the open.",
     teachingHeading: "Teaching & community",
     teachingSub: "Sharing what I learn: courses, tutorials and free resources.",
+    closingLabel: "let's talk",
+    closingHeading: "Have a project, a role or a question?",
+    closingSub:
+      "Open to international opportunities, open-source collaboration and research. The fastest way to reach me is WhatsApp.",
   },
   about: {
     title: "About",
@@ -116,10 +120,12 @@ const en = {
     intro:
       "Open to international opportunities, open-source collaboration and research.",
     emailLabel: "Email",
+    whatsappLabel: "WhatsApp",
     githubLabel: "GitHub",
     linkedinLabel: "LinkedIn",
     locationLabel: "Location",
     emailCta: "Send an email",
+    whatsappCta: "Message on WhatsApp",
   },
   footer: {
     tagline: "Backend & AI Software Engineer",

@@ -9,6 +9,8 @@ export type SiteConfig = {
   tagline: Localized;
   email: string;
   phone: string;
+  /** Digits only, international format — used to build the wa.me link. */
+  whatsapp: string;
   location: Localized;
   /** Public site URL (used for SEO / canonical). */
   url: string;

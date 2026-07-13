@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Github, Linkedin, Mail, MapPin, MessageCircle } from "lucide-react";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n";
 import { site } from "@/content/site";
@@ -25,8 +25,11 @@ export default async function ContactPage({
   const dict = await getDictionary(locale);
   const c = dict.contact;
 
+  const whatsappUrl = `https://wa.me/${site.whatsapp}`;
+
   const channels = [
     { icon: Mail, label: c.emailLabel, value: site.email, href: `mailto:${site.email}` },
+    { icon: MessageCircle, label: c.whatsappLabel, value: site.phone, href: whatsappUrl },
     { icon: Github, label: c.githubLabel, value: `@${site.githubUser}`, href: site.github },
     { icon: Linkedin, label: c.linkedinLabel, value: "Shalom Tehe", href: site.linkedin },
   ];
@@ -70,12 +73,20 @@ export default async function ContactPage({
         </div>
       </div>
 
-      <div className="mt-10">
+      <div className="mt-10 flex flex-wrap gap-3">
         <a
           href={`mailto:${site.email}`}
           className="inline-flex items-center gap-2 rounded-md bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-90"
         >
           <Mail size={16} /> {c.emailCta}
+        </a>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-md border border-border px-5 py-2.5 text-sm font-medium transition-colors hover:border-foreground/30 hover:bg-accent"
+        >
+          <MessageCircle size={16} /> {c.whatsappCta}
         </a>
       </div>
     </Container>

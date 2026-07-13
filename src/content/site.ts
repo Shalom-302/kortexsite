@@ -12,6 +12,7 @@ export const site: SiteConfig = {
   },
   email: "shalomtehe219@gmail.com",
   phone: "+225 07 12 11 62 58",
+  whatsapp: "2250712116258",
   location: { fr: "Cocody Angré, Abidjan", en: "Cocody Angré, Abidjan" },
   url: "https://shalom.kortexai.dev",
   github: "https://github.com/Shalom-302",

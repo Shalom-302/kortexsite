@@ -1,5 +1,13 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, BookOpen, Download, Terminal } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  Download,
+  Mail,
+  MessageCircle,
+  Terminal,
+} from "lucide-react";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n";
 import { site } from "@/content/site";
@@ -35,7 +43,11 @@ export default async function HomePage({
     <>
       {/* Hero: text + live 3D */}
       <section className="relative overflow-hidden border-b border-border">
-        <Container className="grid min-h-[82vh] items-center gap-8 py-20 lg:grid-cols-2 lg:gap-10">
+        <div
+          aria-hidden
+          className="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]"
+        />
+        <Container className="relative grid min-h-[82vh] items-center gap-8 py-20 lg:grid-cols-2 lg:gap-10">
           <div>
             <Reveal>
               <span className="mono-label">{h.badge}</span>
@@ -193,7 +205,7 @@ export default async function HomePage({
       </section>
 
       {/* Latest research */}
-      <section className="py-12">
+      <section className="border-t border-border py-20">
         <Container>
           <Reveal>
             <SectionHeading
@@ -225,7 +237,7 @@ export default async function HomePage({
       </section>
 
       {/* Open source */}
-      <section className="py-12">
+      <section className="border-t border-border py-20">
         <Container>
           <Reveal>
             <SectionHeading
@@ -266,7 +278,7 @@ export default async function HomePage({
       </section>
 
       {/* Teaching */}
-      <section className="py-12 pb-4">
+      <section className="border-t border-border py-20">
         <Container>
           <Reveal>
             <SectionHeading
@@ -300,6 +312,47 @@ export default async function HomePage({
               </Reveal>
             ))}
           </div>
+        </Container>
+      </section>
+
+      {/* Closing: get in touch */}
+      <section className="relative overflow-hidden border-t border-border py-20">
+        <div
+          aria-hidden
+          className="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]"
+        />
+        <Container className="relative">
+          <Reveal>
+            <span className="mono-label">{h.closingLabel}</span>
+            <h2 className="mt-1.5 max-w-2xl text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
+              {h.closingHeading}
+            </h2>
+            <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">
+              {h.closingSub}
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href={`https://wa.me/${site.whatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-md bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-90"
+              >
+                <MessageCircle size={16} /> {dict.contact.whatsappCta}
+              </a>
+              <a
+                href={`mailto:${site.email}`}
+                className="inline-flex items-center gap-2 rounded-md border border-border px-5 py-2.5 text-sm font-medium transition-colors hover:bg-accent"
+              >
+                <Mail size={16} /> {dict.contact.emailCta}
+              </a>
+              <Link
+                href={`${base}/contact`}
+                className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+              >
+                {dict.common.getInTouch} <ArrowRight size={14} />
+              </Link>
+            </div>
+          </Reveal>
         </Container>
       </section>
     </>

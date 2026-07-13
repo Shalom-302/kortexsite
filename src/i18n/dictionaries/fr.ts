@@ -53,6 +53,10 @@ const fr: Dictionary = {
     articlesSub: "Analyses techniques et notes de terrain.",
     openSourceHeading: "Écosystème open source",
     openSourceSub: "Les outils que je construis et maintiens ouvertement.",
+    closingLabel: "parlons-en",
+    closingHeading: "Un projet, un poste ou une question ?",
+    closingSub:
+      "Ouvert aux opportunités internationales, à la collaboration open source et à la recherche. Le plus rapide pour me joindre, c'est WhatsApp.",
     teachingHeading: "Enseignement & communauté",
     teachingSub: "Partager ce que j'apprends : cours, tutoriels et ressources gratuites.",
   },
@@ -118,10 +122,12 @@ const fr: Dictionary = {
     intro:
       "Ouvert aux opportunités internationales, à la collaboration open source et à la recherche.",
     emailLabel: "Email",
+    whatsappLabel: "WhatsApp",
     githubLabel: "GitHub",
     linkedinLabel: "LinkedIn",
     locationLabel: "Localisation",
     emailCta: "Envoyer un email",
+    whatsappCta: "Écrire sur WhatsApp",
   },
   footer: {
     tagline: "Ingénieur Backend & IA",
